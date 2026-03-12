@@ -144,3 +144,28 @@ function Fibo1_rang() {
 document.getElementById("ex6-1").onclick = () => {
   Fibo1_rang();
 };
+
+/*
+Exercice 7 : Valeur approchée de la racine carrée
+*/
+
+function Raca1() {
+  A = parseFloat(prompt("Pour un nombre A entre 1 et 100 :"));
+
+  if (A < 1 || A > 100 || isNaN(A)) {
+    alert("Veuillez entrer un nombre valide entre 1 et 100.");
+    return;
+  }
+
+  u = A / 2;
+
+  while (Math.abs(u * u - A) >= 0.0001) {
+    u = 0.5 * (u + A / u);
+  }
+
+  alert("Valeur approchée de la racine carrée = " + u);
+}
+
+document.getElementById("ex7").onclick = () => {
+  Raca1();
+};
